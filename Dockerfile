@@ -15,4 +15,4 @@ RUN pnpm generate && pnpm generate:api-types && pnpm build && \
 EXPOSE 3000
 
 ENV MCP_TRANSPORT=http PORT=3000
-CMD ["node", "dist/index.js"]
+CMD ["node", "--import", "@sentry/node/preload", "dist/index.js"]
